@@ -1,6 +1,14 @@
 """
 Example: dynamic CIB on DATASET_C15 with rare events and regime switching.
 
+CITATION REQUIRED
+-----------------
+If the rare-event / transient-shock dynamics or this example are used in published work,
+cite, in addition to PyCIB:
+
+  Ross, A. G. (2027). From transient shocks to unexpected outcomes: Disruptive drivers in scenario pathways. 
+  Technological Forecasting and Social Change, 234, 124893. https://doi.org/10.1016/j.techfore.2026.124893
+
 In this example, a heavier workshop-scale dataset (15 descriptors × 4 states) is
 simulated with heavy-tailed innovations and rare jumps. Threshold activations
 are recorded to quantify regime-switch frequency.

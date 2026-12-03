@@ -1,6 +1,14 @@
 """
 Example: Transient disequilibrium (extended pathway API)
 
+CITATION REQUIRED
+-----------------
+If the disequilibrium extensions or this example are used in published work,
+cite, in addition to PyCIB:
+
+  Ross, A. G. (2027). From transient shocks to unexpected outcomes: Disruptive drivers in scenario pathways. 
+  Technological Forecasting and Social Change, 234, 124893. https://doi.org/10.1016/j.techfore.2026.124893
+
 The following is demonstrated:
 - Use of the extended pathway API with extension_mode="transient"
 - Obtaining an ExtendedTransformationPathway with disequilibrium metrics

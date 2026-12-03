@@ -1,6 +1,14 @@
 """
 Example: Path-dependent disequilibrium with explicit lock-in memory
 
+CITATION REQUIRED
+-----------------
+If the disequilibrium extensions or this example are used in published work,
+cite, in addition to PyCIB:
+
+  Ross, A. G. (2027). From transient shocks to unexpected outcomes: Disruptive drivers in scenario pathways. 
+  Technological Forecasting and Social Change, 234, 124893. https://doi.org/10.1016/j.techfore.2026.124893
+
 The following is demonstrated:
 - Extension mode "path_dependent" with MemoryState and DefaultTransitionKernel
 - Lock-in memory (locked_descriptors, locked_in flag) and required_regime
