@@ -39,6 +39,10 @@ def _simple_matrix() -> CIBMatrix:
 
 
 def _cycle_and_fixed_point_matrix() -> CIBMatrix:
+    # Under GlobalSuccession, LLL lies on the 3-cycle LLL -> LHH -> HHL -> LLL,
+    # and LHL is the only consistent scenario (fixed point), one step from LLL.
+    # No impact-balance ties occur in any scenario, so the cycle does not
+    # depend on how the succession operator breaks ties.
     desc = {"A": ["Low", "High"], "B": ["Low", "High"], "C": ["Low", "High"]}
     m = CIBMatrix(desc)
 
@@ -47,8 +51,9 @@ def _cycle_and_fixed_point_matrix() -> CIBMatrix:
         ("A", "Low", "B", "High"): 2.0,
         ("A", "High", "B", "Low"): 1.0,
         ("A", "High", "B", "High"): 2.0,
+        ("A", "Low", "C", "Low"): 1.0,
         ("A", "Low", "C", "High"): 2.0,
-        ("A", "High", "C", "Low"): -1.0,
+        ("A", "High", "C", "Low"): -2.0,
         ("A", "High", "C", "High"): -1.0,
         ("B", "Low", "A", "Low"): 2.0,
         ("B", "Low", "A", "High"): 1.0,
@@ -56,6 +61,7 @@ def _cycle_and_fixed_point_matrix() -> CIBMatrix:
         ("B", "Low", "C", "Low"): 1.0,
         ("B", "Low", "C", "High"): 1.0,
         ("B", "High", "C", "High"): -2.0,
+        ("C", "Low", "A", "Low"): 2.0,
         ("C", "Low", "A", "High"): 2.0,
         ("C", "High", "A", "Low"): -2.0,
         ("C", "High", "A", "High"): 1.0,
@@ -87,6 +93,8 @@ def test_equilibrium_distance_distinguishes_attractor_proximity_from_consistent_
     attractor = attractor_distance(scenario, m)
     assert attractor.distance_to_attractor == 0.0
     assert attractor.attractor_kind == "cycle"
+    assert attractor.attractor_size == 3
+    assert attractor.is_on_attractor
 
 
 def test_descriptor_disequilibrium_contributions_returns_per_descriptor_payload() -> None:
